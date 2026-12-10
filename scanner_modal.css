@@ -1,0 +1,42 @@
+/* Modal Styles */
+.scanner_modal {
+    display: none;
+    position: fixed;
+    z-index: 1;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.scanner_modal .modal-content {
+    margin: 15% auto;
+    padding: 20px;
+    width: 80%;
+    max-width: 400px;
+    background-color: #fff;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.scanner_modal #video {
+    width: 100%;
+    height: auto;
+}
+
+.scanner_modal .modal-buttons {
+    margin-top: 15px;
+}
+
+.scanner_modal .modal-buttons button {
+    padding: 10px 20px;
+    margin: 5px;
+    border: none;
+    background-color: #ffc107;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}

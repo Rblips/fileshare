@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0"> -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="loader.css">
+    <link rel="stylesheet" href="scanner_modal.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script type="text/javascript"
+        src="https://cdnjs.cloudflare.com/ajax/libs/downloadjs/1.4.1/download.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@3.0.0/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <script src="https://unpkg.com/peerjs@1.2.0/dist/peerjs.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0"/>
+    <title>Document</title>
+</head>
+
+<body>
+
+    <div class="loader loader_active">
+        <div class="loading-container">
+            <div class="loading-text">
+                <span>L</span>
+                <span>O</span>
+                <span>A</span>
+                <span>D</span>
+                <span>I</span>
+                <span>N</span>
+                <span>G</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal scanner_modal">
+        <div class="modal-content">
+            <video id="video"></video>
+            <div class="modal-buttons">
+                <button id="scannerStopButton">Stop Scanning</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="main_screen">
+
+        <div class="joining_screen screen active_screen">
+            <div class="row">
+                <div class="joining_screen_img">
+
+                </div>
+                <div class="w-full gap-y-2.5 id_details_div">
+                    <div style="border-bottom: 2px solid black;">
+                        <b style="display: flex;align-items: center; gap: 10px;">Peer ID
+                            <button id="copy_peer_id_btn" style="all: none;" onclick="copy_peer_id()">
+                                <span class="material-symbols-outlined" style="font-size:medium;cursor: pointer;">
+                                    file_copy
+                                </span>
+                            </button>
+                        </b>
+                        <p id="my_peer_id_p"></p>
+                        <b class="mt-5">Short ID</b>
+                        <p id="my_short_id_p">658963</p>
+                    </div>
+                    <div class="gap-y-2.5">
+                        <input class="w-11/12 h-8 border rounded px-1" id="f_peer_id_inp" type="text"
+                            placeholder="Enter short id or device id">
+                        <!-- <div class="w-100 flex"> -->
+                            <button id="connect_btn">Connect</button>
+                            <b>OR</b>
+                            <button id="scan_btn">Scan Now</button>
+                        <!-- </div> -->
+                    </div>
+                </div>
+                <div id="qrcode"></div>
+            </div>
+        </div>
+
+        <div class="share_screen screen ">
+            <div class="row">
+                <div class="share_screen_img">
+
+                </div>
+                <div class="chat_box">
+                    <div class="top">
+                        <p class="p1">Connected To : <b id="f_peer_id_p"></b></p>
+                        
+                        <div class="status status_div1">
+                            <div class="div1">
+                                <p class="p2">Disconnected</p>
+                            </div>
+                            <span class="material-symbols-outlined reconnect_btn">
+                                refresh
+                            </span>
+                        </div>
+                        <div class="status status_div2 active_status">
+                            <div class="div1">
+                                <p class="p2">Connected</p>
+                            </div>
+                            <span class="material-symbols-outlined create_new_connection_btn"
+                                id="create_new_connection_btn">
+                                add
+                            </span>
+                        </div>
+                        <div class="status status_div3">
+                            <div class="div1">
+                                <p class="p2" id="status_p">Reconnecting ... 2/5</p>
+                            </div>
+                            <span class="material-symbols-outlined reconnect_btn">
+                                refresh
+                            </span>
+                        </div>
+                    </div>
+                    <div class="message_box">
+                        <div class="my_msg">
+                            <pre><code>
+.card {
+    display: none;
+    padding: 20px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    width: 200px;
+    text-align: center;
+}
+</code></pre>
+                        </div>
+
+                    </div>
+                    <div class="bottom">
+                        <label class="label1">
+                            <img src="img/i1.png" id="choose_file_btn" />
+                            <input type="file" id="myFileInput" hidden multiple />
+                        </label>
+                        <!-- <div class="div1">
+                            <img src="img/i1.png" id="choose_file_btn" />
+                            <input type="file" id="myFileInput" hidden multiple />
+                        </div> -->
+                        <textarea id="msg_inp" placeholder="Message"></textarea>
+                        <div class="div2">
+                            <img src="img/i2.png" id="send_btn" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="reader">
+
+        </div>
+
+    </div>
+
+    <script src="js1/min/jquery.min.js" defer></script>
+    <script src="js1/min/notify.min.js" defer></script>
+    <script src="js1/loader.js" defer></script>
+    <script src="js1/on_conn_data.js" defer></script>
+    <script src="js1/change_status.js" defer></script>
+    <script src="js1/connection.js" defer></script>
+    <script src="js1/change_screen.js" defer></script>
+    <script src="js1/on_click_connect_btn.js" defer></script>
+    <script src="js1/on_click_scan_btn.js" defer></script>
+    <script src="js1/connect_by_url.js" defer></script>
+    <script src="js1/share_logic.js" defer></script>
+    <script src="js1/create_new_connection.js" defer></script>
+    <script src="js1/extra.js" defer></script>
+
+
+    <!-- <script src="js/loader.js" defer></script>
+    <script src="js/min/jquery.min.js" defer></script>
+    <script src="js/min/notify.min.js" defer></script>
+    <script src="js/joining_screen/on_conn_data.js" defer></script>
+    <script src="js/joining_screen/create_new_peer.js" defer></script>
+    <script src="js/change_screen.js" defer></script>
+    <script src="js/joining_screen/on_click_connect_btn.js" defer></script>
+    <script src="js/joining_screen/on_click_scan_btn.js" defer></script>
+    <script src="js/connect_by_url.js" defer></script>
+    <script src="js/share_screen/share_logic.js" defer></script>
+    <script src="js/create_new_connection.js" defer></script>
+    <script src="js/extra.js" defer></script> -->
+</body>
+
+</html>

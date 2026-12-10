@@ -1,0 +1,440 @@
+/* POPPINS FONT */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  /* overflow: hidden; */
+}
+.main_screen {
+  width: 100%;
+  height: 100%;
+  background: #ececec;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.joining_screen {
+  width: 900px;
+  height: 550px;
+  display: none;
+  /* border: 2px solid black; */
+  border-radius: 10px;
+  background: #fff;
+  padding: 0px;
+  box-shadow: 5px 5px 10px 1px rgba(0, 0, 0, 0.2);
+}
+.joining_screen .row {
+  height: 100%;
+  display: flex;
+}
+.joining_screen .row div {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+}
+.joining_screen_img {
+  background: url("ARDIN.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+.joining_screen .id_details_div {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  border-left: 2px solid black;
+  border-right: 2px solid black;
+}
+.joining_screen .id_details_div div {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+.joining_screen #my_peer_id_p {
+  font-size: 12px;
+}
+.joining_screen #connect_btn {
+  height: 2rem;
+  padding: 5px;
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+.joining_screen #scan_btn {
+  height: 2rem;
+  padding: 5px;
+  background: #17a2b8;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+.share_screen {
+  width: 900px;
+  height: 550px;
+  display: none;
+  /* border: 2px solid black; */
+  border-radius: 10px;
+  background: #fff;
+  padding: 0px;
+  box-shadow: 5px 5px 10px 1px rgba(0, 0, 0, 0.2);
+}
+.share_screen .row {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+}
+.share_screen .row .share_screen_img {
+  height: 100%;
+}
+.share_screen .row .chat_box {
+  height: 100%;
+  display: grid;
+  grid-template-rows: 50px 1fr 50px;
+}
+.share_screen_img {
+  background: url("ARDIN.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-top-left-radius: 10px;
+  border-bottom-left-radius: 10px;
+}
+
+.active_screen {
+  display: block;
+}
+.share_screen .chat_box .top {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+  background-color: black;
+}
+.share_screen .chat_box .top .p1 {
+  margin-left: 10px;
+  color: white;
+}
+.share_screen .chat_box .top .status {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+  margin-right: 20px;
+  display: none;
+}
+.share_screen .chat_box .top .active_status {
+  display: flex;
+}
+.share_screen .chat_box .top .status .div1 {
+  height: 25px;
+  border: 1px solid;
+  border-radius: 25px;
+  padding: 1px 5px 1px 5px;
+  margin-right: 5px;
+  display: flex;
+  align-items: center;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.share_screen .chat_box .top .status_div1 .div1 {
+  background-color: #f00;
+}
+.share_screen .chat_box .top .status .p2 {
+  font-size: 14px;
+  color: white;
+}
+.share_screen .chat_box .top .status span {
+  color: white;
+  cursor: pointer;
+}
+.share_screen .chat_box .top .status_div2 .div1 {
+  background-color: green;
+}
+.share_screen .chat_box .top .status_div3 .div1 {
+  background-color: #ffc107;
+}
+.share_screen .chat_box .bottom {
+  display: flex;
+  align-items: center;
+  background-color: black;
+}
+.share_screen .chat_box .bottom .label1 {
+  width: 15%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.share_screen .chat_box .bottom #choose_file_btn:hover {
+  cursor: pointer;
+}
+
+.share_screen .chat_box .bottom #msg_inp {
+  width: 70%;
+  height: 90%;
+  padding-left: 5px;
+}
+
+.share_screen .chat_box .bottom .div2 {
+  width: 15%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.share_screen .chat_box .bottom #send_btn:hover {
+  cursor: pointer;
+}
+
+.share_screen .chat_box .message_box {
+  height: 450px;
+  padding-bottom: 30px;
+  overflow-y: auto;
+}
+.my_msg {
+  width: fit-content;
+  max-width: 90%;
+  margin-top: 10px;
+  margin-left: auto;
+  margin-right: 5px;
+  padding: 12px;
+  background: black;
+  color: white;
+  border-radius: 5px;
+  overflow-x: auto;
+}
+
+.other_msg {
+  width: fit-content;
+  max-width: 90%;
+  margin-top: 10px;
+  margin-left: 5px;
+  margin-right: auto;
+  padding: 12px;
+  background: black;
+  color: white;
+  border-radius: 5px;
+  overflow-x: auto;
+}
+
+@media only screen and (max-width: 768px) {
+  html,
+  body {
+    background-color: black;
+  }
+  .main_screen {
+    width: 100%;
+    height: 100%;
+  }
+  .joining_screen {
+    width: 95%;
+    height: 70%;
+    position: fixed;
+    border: 2px solid black;
+  }
+  .joining_screen_img {
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 10px;
+  }
+  .joining_screen .row .joining_screen_img {
+    display: none;
+  }
+  .joining_screen .id_details_div {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    border: none;
+    border-top: 2px solid black;
+  }
+  .joining_screen .row {
+    flex-direction: column; /* Stack divs vertically on mobile */
+  }
+  .joining_screen .row div {
+    flex: 1;
+  }
+  .joining_screen .row .joining_screen_img {
+    order: 1; /* Div 1 stays first */
+  }
+
+  .joining_screen .row .id_details_div {
+    order: 3; /* Move Div 2 to the last position */
+  }
+  .joining_screen .row .id_details_div div{
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+  .joining_screen .row #qrcode {
+    order: 2;
+    flex: 1; /* Move Div 3 to the second position */
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  .share_screen {
+    width: 100%;
+    height: 100%;
+  }
+  .share_screen .row {
+    width: 100%;
+    height: 100%;
+  }
+  .share_screen .row .share_screen_img {
+    display: none;
+  }
+  .share_screen .row .chat_box {
+    width: 100vw;
+    position: fixed;
+    display: grid;
+    grid-template-rows: 50px 1fr 50px;
+  }  
+  .active_screen {
+    display: block;
+  }
+  .share_screen .chat_box .top {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    background-color: black;
+  }
+  .share_screen .chat_box .top .p1 {
+    font-size: 13px;
+    margin-left: 10px;
+    color: white;
+  }
+  .share_screen .chat_box .top .status {
+    display: none;
+    align-items: center;
+    margin-left: auto;
+    margin-right: 20px;
+  }
+  .share_screen .chat_box .top .active_status {
+    display: flex;
+  }
+  #status_p{
+    font-size: 9px;
+  }
+  .share_screen .chat_box .top .status .div1 {
+    border: 1px solid;
+    border-radius: 25px;
+    padding: 1px 5px 1px 5px;
+    margin-right: 5px;
+  }
+  .share_screen .chat_box .bottom {
+    display: flex;
+    align-items: center;
+    background-color: black;
+  }
+  .share_screen .chat_box .bottom .label1 {
+    width: 15%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .share_screen .chat_box .bottom #choose_file_btn:hover {
+    cursor: pointer;
+  }
+  
+  .share_screen .chat_box .bottom #msg_inp {
+    width: 70%;
+    max-height: 40px;
+    height: 75%;
+    padding-left: 5px;
+    border-radius: 10px;
+  }
+  
+  .share_screen .chat_box .bottom .div2 {
+    width: 15%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .share_screen .chat_box .bottom #send_btn:hover {
+    cursor: pointer;
+  }
+  
+  .share_screen .chat_box .message_box {
+    height: 100%;
+    padding-bottom: 0px;
+    overflow-y: auto;
+    background-image: url("https://wallpapers.com/images/hd/whatsapp-chat-warm-gray-n0gvicfob8j7k3ud.jpg");
+    background-size: cover;
+  }
+  .my_msg {
+    width: fit-content;
+    max-width: 90%;
+    margin-top: 10px;
+    margin-left: auto;
+    margin-right: 5px;
+    padding: 12px;
+    background: black;
+    color: white;
+    border-radius: 5px;
+    overflow-x: auto;
+  }
+  
+  .other_msg {
+    width: fit-content;
+    max-width: 90%;
+    margin-top: 10px;
+    margin-left: 5px;
+    margin-right: auto;
+    padding: 12px;
+    background: black;
+    color: white;
+    border-radius: 5px;
+    overflow-x: auto;
+  }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+}

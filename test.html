@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PeerJS Connect</title>
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.3.2/dist/peerjs.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+
+        #container {
+            width: 300px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="container">
+        <h1>PeerJS Connection</h1>
+        <input type="text" id="peerIdInput" placeholder="Enter peer ID to connect">
+        <button id="connectButton">Connect</button>
+        <p id="status"></p>
+    </div>
+    <script>
+        // Initialize variables
+        let peer = null;
+        let conn = null;
+        let otherConnect = 0; // Variable to track connection status
+        const maxReconnectAttempts = 5; // Maximum number of reconnection attempts
+        let reconnectAttempts = 0; // Counter for reconnection attempts
+        const reconnectDelay = 5000; // 5 seconds delay
+        let runningReconnection = false;
+
+        // Function to create a new peer
+        function createPeer() {
+            peer = new Peer();
+
+            peer.on('open', (id) => {
+                console.log('My peer ID is:', id);
+                document.getElementById('status').textContent = `My peer ID is: ${id}`;
+            });
+
+            peer.on('connection', (connection) => {
+                console.log('Connected with peer:', connection.peer);
+                conn = connection;
+                otherConnect = 1; // Update connection status
+                document.getElementById('status').textContent = `Connected to peer: ${connection.peer}`;
+                conn.on('close', handleConnectionClose);
+                conn.on('error', handleConnectionClose);
+            });
+
+            peer.on('disconnected', handlePeerDisconnection);
+            peer.on('close', handlePeerDisconnection);
+            peer.on('error', handlePeerError);
+        }
+
+        function handlePeerDisconnection() {
+            if (!runningReconnection) {
+                runningReconnection = true;
+                reconnectToPeerServer();
+            }
+        }
+
+        function handlePeerError(err) {
+            console.error('Peer error:', err);
+            document.getElementById('status').textContent = `Peer error: ${err.message}. Attempting to reconnect...`;
+            if (!runningReconnection) {
+                runningReconnection = true;
+                reconnectToPeerServer();
+            }
+        }
+
+        function handleConnectionClose() {
+            if (!runningReconnection) {
+                runningReconnection = true;
+                reconnectToPeerServer();
+            }
+        }
+
+        // Function to reconnect to the peer server
+        function reconnectToPeerServer() {
+            if (peer.disconnected || !peer.open) {
+                console.log('Attempting to reconnect to the peer server...');
+                document.getElementById('status').textContent = 'Attempting to reconnect to the peer server...';
+                peer.reconnect(); // Reconnect to the peer server
+
+                // Retry reconnecting to the peer server
+                setTimeout(() => {
+                    if (peer.disconnected) {
+                        reconnectAttempts++;
+                        if (reconnectAttempts < maxReconnectAttempts) {
+                            reconnectToPeerServer();
+                        } else {
+                            console.log('Max reconnect attempts reached. Creating a new peer...');
+                            document.getElementById('status').textContent = 'Max reconnect attempts reached. Creating a new peer...';
+                            createPeer(); // Create a new peer after failing to reconnect
+                        }
+                    } else {
+                        reconnectAttempts = 0; // Reset counter on successful reconnection
+                        reconnectToPreviousPeer();
+                    }
+                }, reconnectDelay);
+            } else {
+                reconnectAttempts = 0; // Reset counter on successful reconnection
+                reconnectToPreviousPeer();
+            }
+        }
+
+        // Function to reconnect to the previous peer
+        function reconnectToPreviousPeer() {
+            if (conn) {
+                console.log('Attempting to reconnect to previous peer...');
+                document.getElementById('status').textContent = 'Attempting to reconnect to previous peer...';
+                let attempts = 0;
+
+                const tryReconnect = () => {
+                    if (conn.open) {
+                        console.log('Successfully reconnected to previous peer.');
+                        document.getElementById('status').textContent = 'Successfully reconnected to previous peer.';
+                        runningReconnection = false;
+                    } else if (attempts < maxReconnectAttempts) {
+                        attempts++;
+                        console.log(`Reconnect attempt ${attempts}`);
+                        conn = peer.connect(conn.peer); // Attempt to reconnect to the previous peer
+
+                        // Wait for the next attempt after delay
+                        setTimeout(tryReconnect, reconnectDelay);
+                    } else {
+                        console.log('Max reconnect attempts to previous peer reached.');
+                        document.getElementById('status').textContent = 'Max reconnect attempts to previous peer reached.';
+                        runningReconnection = false;
+                    }
+                };
+
+                tryReconnect(); // Start the reconnection attempts
+            } else {
+                runningReconnection = false;
+            }
+        }
+
+
+        // Function to connect to a peer by ID
+        function connectToPeer() {
+            const peerId = document.getElementById('peerIdInput').value;
+            if (peerId) {
+                conn = peer.connect(peerId);
+                conn.on('open', () => {
+                    console.log('Connected to peer:', peerId);
+                    document.getElementById('status').textContent = `Connected to peer: ${peerId}`;
+                    otherConnect = 1;
+                });
+                conn.on('error', (err) => {
+                    console.error('Connection error:', err);
+                    document.getElementById('status').textContent = `Connection error: ${err.message}`;
+                    handleConnectionClose();
+                });
+                conn.on('close', handleConnectionClose);
+            } else {
+                document.getElementById('status').textContent = 'Please enter a peer ID.';
+            }
+        }
+
+        // Event listener for the connect button
+        document.getElementById('connectButton').addEventListener('click', connectToPeer);
+
+        // Create peer on page load
+        createPeer();
+    </script>
+</body>
+
+</html>
